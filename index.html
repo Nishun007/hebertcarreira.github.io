@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hebert Carreira — Portfólio PCP & Data</title>
+<meta name="description" content="Portfólio de Hebert Carreira — Programador de PCP Pleno, dashboards Power BI, automação Excel e análise de dados para indústria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0e17;
+  --bg-card: #111827;
+  --bg-card-hover: #1a2332;
+  --accent: #22d3ee;
+  --accent-dim: rgba(34, 211, 238, 0.12);
+  --accent-glow: rgba(34, 211, 238, 0.25);
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-bright: #f8fafc;
+  --border: rgba(148, 163, 184, 0.1);
+  --tag-bg: rgba(34, 211, 238, 0.08);
+  --tag-border: rgba(34, 211, 238, 0.2);
+  --green: #34d399;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --violet: #a78bfa;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ========= GRAIN OVERLAY ========= */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ========= NAVIGATION ========= */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 14, 23, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  transition: color 0.3s;
+  font-weight: 500;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+/* ========= HERO ========= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 800px;
+  text-align: center;
+  animation: fadeUp 1s ease-out;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--tag-border);
+  background: var(--tag-bg);
+  padding: 0.5rem 1.2rem;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: var(--text-bright);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, var(--accent), #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  color: var(--text-dim);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.8;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-number {
+  font-family: 'Space Mono', monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 0.25rem;
+}
+
+/* ========= SECTIONS ========= */
+section {
+  padding: 5rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-bright);
+  margin-bottom: 1rem;
+}
+
+.section-desc {
+  color: var(--text-dim);
+  max-width: 600px;
+  margin-bottom: 3rem;
+  font-size: 1.05rem;
+}
+
+/* ========= ABOUT ========= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.about-text p {
+  margin-bottom: 1rem;
+  color: var(--text-dim);
+  line-height: 1.8;
+}
+
+.about-text strong {
+  color: var(--text);
+}
+
+.about-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.about-card h3 {
+  font-size: 1rem;
+  color: var(--text-bright);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.skill-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-list li {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.85rem;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  border-radius: 100px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ========= TIMELINE ========= */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+  margin-top: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 2.5rem;
+  padding-left: 1.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2rem;
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--accent-glow);
+  margin-left: -5px;
+}
+
+.timeline-item:last-child .timeline-dot-current::before {
+  animation: pulse 2s infinite;
+}
+
+.timeline-year {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 1px;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-role {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  margin-bottom: 0.15rem;
+}
+
+.timeline-company {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+}
+
+.timeline-desc {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+/* ========= PROJECTS ========= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: default;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 20px 60px rgba(34, 211, 238, 0.08);
+}
+
+.project-header {
+  padding: 1.75rem 1.75rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.project-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.project-icon.commercial { background: rgba(34, 211, 238, 0.1); }
+.project-icon.hr { background: rgba(167, 139, 250, 0.1); }
+.project-icon.production { background: rgba(52, 211, 153, 0.1); }
+.project-icon.logistics { background: rgba(251, 191, 36, 0.1); }
+.project-icon.excel { background: rgba(251, 113, 133, 0.1); }
+.project-icon.ai { background: rgba(99, 102, 241, 0.1); }
+
+.project-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 100px;
+  border: 1px solid;
+}
+
+.tag-bi { color: var(--accent); border-color: var(--accent); }
+.tag-excel { color: var(--rose); border-color: var(--rose); }
+.tag-sql { color: var(--amber); border-color: var(--amber); }
+.tag-ia { color: var(--violet); border-color: var(--violet); }
+.tag-python { color: var(--green); border-color: var(--green); }
+
+/* Featured project cards */
+.project-card.featured {
+  grid-column: 1 / -1;
+  border-color: rgba(34, 211, 238, 0.2);
+  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(34, 211, 238, 0.03) 100%);
+}
+
+.featured-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 0.75rem 1.75rem 0;
+}
+
+/* Impact metrics */
+.project-impact {
+  display: flex;
+  gap: 1rem;
+  margin: 1.25rem 0;
+  flex-wrap: wrap;
+}
+
+.impact-item {
+  flex: 1;
+  min-width: 120px;
+  background: rgba(34, 211, 238, 0.04);
+  border: 1px solid rgba(34, 211, 238, 0.1);
+  border-radius: 10px;
+  padding: 0.85rem;
+  text-align: center;
+}
+
+.impact-number {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.impact-label {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+/* Tab filters */
+.project-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.5rem 1.25rem;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tab-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+.project-body {
+  padding: 1.25rem 1.75rem 1.75rem;
+}
+
+.project-body h3 {
+  font-size: 1.15rem;
+  color: var(--text-bright);
+  margin-bottom: 0.5rem;
+}
+
+.project-problem {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--accent-dim);
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+.project-body p {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  margin-bottom: 1rem;
+  line-height: 1.7;
+}
+
+.project-deliverables {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-deliverables li {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  padding-left: 1.2rem;
+  position: relative;
+}
+
+.project-deliverables li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.project-deliverables li strong {
+  color: var(--text);
+}
+
+.project-tools {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.project-tools span {
+  font-size: 0.72rem;
+  padding: 0.25rem 0.6rem;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 6px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+/* ========= CERTIFICATIONS ========= */
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.cert-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: border-color 0.3s;
+}
+
+.cert-card:hover { border-color: rgba(148, 163, 184, 0.25); }
+
+.cert-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--accent-dim);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.cert-info h4 {
+  font-size: 0.92rem;
+  color: var(--text-bright);
+  margin-bottom: 0.2rem;
+}
+
+.cert-info p {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+/* ========= CTA / CONTACT ========= */
+.cta-section {
+  text-align: center;
+  padding: 5rem 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cta-section h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  color: var(--text-bright);
+  margin-bottom: 1rem;
+}
+
+.cta-section p {
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 30px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ========= FOOTER ========= */
+footer {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+/* ========= ANIMATIONS ========= */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50% { box-shadow: 0 0 0 8px transparent; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .about-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.5rem; }
+  .projects-grid { grid-template-columns: 1fr; }
+  section { padding: 3rem 1.25rem; }
+  .hero { padding: 5rem 1.25rem 3rem; }
+}
+
+/* ========= SCROLLBAR ========= */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.35); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Hebert Carreira</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#trajetoria">Trajetória</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#certificacoes">Certificações</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Portfólio 2026</div>
+    <h1>Dados que movem a <span>produção</span></h1>
+    <p class="hero-subtitle">
+      Programador de PCP Pleno na indústria têxtil. Transformo dados operacionais em automações, dashboards e sistemas que reduzem horas de trabalho manual para segundos — processando 3 fábricas simultaneamente.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">6+</span>
+        <span class="stat-label">Anos em PCP</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">3</span>
+        <span class="stat-label">Fábricas automatizadas</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">5</span>
+        <span class="stat-label">Módulos de automação</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">50+</span>
+        <span class="stat-label">Regras de negócio</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre" class="reveal">
+  <span class="section-label">// Sobre mim</span>
+  <h2 class="section-title">Do chão de fábrica à programação completa</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        Comecei como <strong>Auxiliar de PCP</strong> em 2020 e construí minha trajetória até <strong>Programador de PCP Pleno</strong> na Mash, uma das maiores indústrias têxteis do Brasil.
+      </p>
+      <p>
+        Essa evolução me deu uma visão <strong>end-to-end</strong> de toda a cadeia produtiva — do planejamento de demanda ao sequenciamento de linhas e entrega ao comercial.
+      </p>
+      <p>
+        Hoje sou responsável pela programação de múltiplas linhas de produção, gestão integrada de suprimentos e criação de <strong>sistemas de automação em Python e VBA</strong> que eliminaram horas de trabalho manual — incluindo um motor de alocação de estoque que processa 3 fábricas simultaneamente.
+      </p>
+      <p>
+        Uso <strong>IA generativa como ferramenta de desenvolvimento</strong> para construir automações que cobrem desde controle de atrasos até programação de 30+ máquinas. Minha meta: automatizar 90% do trabalho operacional do PCP.
+      </p>
+      <p>
+        Cursando <strong>Bacharelado em Engenharia de Produção</strong> (Etep, 2029) para ir além.
+      </p>
+    </div>
+    <div>
+      <div class="about-card" style="margin-bottom: 1.25rem;">
+        <h3>⚡ Hard Skills</h3>
+        <ul class="skill-list">
+          <li>Python</li>
+          <li>Power BI</li>
+          <li>Excel Avançado</li>
+          <li>VBA / Macros</li>
+          <li>DAX</li>
+          <li>SQL</li>
+          <li>pandas</li>
+          <li>PowerPivot</li>
+          <li>LINX ERP</li>
+          <li>Kanban</li>
+          <li>MRP</li>
+          <li>VBScript</li>
+          <li>IA Generativa</li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <h3>🏭 Domínios</h3>
+        <ul class="skill-list">
+          <li>PCP</li>
+          <li>Programação de Produção</li>
+          <li>Supply Chain</li>
+          <li>Logística Industrial</li>
+          <li>Melhoria Contínua</li>
+          <li>Gestão de Estoque</li>
+          <li>Indicadores (OEE, Lead Time)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAJETÓRIA -->
+<section id="trajetoria" class="reveal">
+  <span class="section-label">// Trajetória</span>
+  <h2 class="section-title">Evolução na Mash</h2>
+  <p class="section-desc">4 níveis de crescimento dentro da mesma empresa — cada fase construiu a próxima.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="timeline-year">2020</span>
+      <div class="timeline-role">Auxiliar de PCP</div>
+      <div class="timeline-company">Mash — Indústria Têxtil</div>
+      <p class="timeline-desc">Suporte operacional ao setor de PCP. Alimentação de planilhas, acompanhamento de ordens de produção no LINX ERP, controle de entrada e saída de materiais.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">—</span>
+      <div class="timeline-role">Assistente de PCP</div>
+      <div class="timeline-company">Mash — Indústria Têxtil</div>
+      <p class="timeline-desc">Emissão de ordens de produção, planilhas avançadas em Excel, apoio no sequenciamento de linhas e participação na implementação de Kanban.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">—</span>
+      <div class="timeline-role">Programador de PCP Júnior</div>
+      <div class="timeline-company">Mash — Indústria Têxtil</div>
+      <p class="timeline-desc">Programação de linhas específicas, análise de capacidade vs. demanda, dashboards em Power BI para KPIs de produção, controle MRP.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">Atual</span>
+      <div class="timeline-role">Programador de PCP Pleno</div>
+      <div class="timeline-company">Mash — Indústria Têxtil</div>
+      <p class="timeline-desc">Programação completa da produção para múltiplas linhas. Gestão integrada de suprimentos, dashboards gerenciais, automação de relatórios com VBA, projetos com IA.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos" class="reveal">
+  <span class="section-label">// Projetos</span>
+  <h2 class="section-title">O que eu construo</h2>
+  <p class="section-desc">Sistemas de automação, motores de alocação e dashboards que resolvem problemas reais da operação industrial.</p>
+
+  <!-- PROJECT CATEGORY TABS -->
+  <div class="project-tabs">
+    <button class="tab-btn active" data-filter="all">Todos</button>
+    <button class="tab-btn" data-filter="automation">Automação & IA</button>
+    <button class="tab-btn" data-filter="bi">Dashboards Power BI</button>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- ★ DESTAQUE: Motor de Alocação -->
+    <div class="project-card featured" data-cat="automation">
+      <div class="featured-badge">★ Projeto principal</div>
+      <div class="project-header">
+        <div class="project-icon" style="background: rgba(34,211,238,0.15);">⚙️</div>
+        <span class="project-tag tag-python">Python</span>
+      </div>
+      <div class="project-body">
+        <h3>Motor de Alocação de Estoque & Análise de Carteira</h3>
+        <div class="project-problem">Problema: análise de negativo feita manualmente em planilhas — horas de trabalho repetitivo, erros de cruzamento e zero visibilidade sobre o gargalo real de cada pedido.</div>
+        <p>Sistema em Python que cruza a fila de pedidos comerciais com saldos do ERP Linx, realiza explosão de kits em componentes industriais, aloca estoques em múltiplas fases produtivas e identifica exatamente o que falta produzir, em qual fase está o gargalo e qual a quantidade pendente — para 3 fábricas simultaneamente (Confecção, Meias e Sem Costura).</p>
+        <ul class="project-deliverables">
+          <li>Hierarquia de alocação em 4 níveis: estoque → fases → explosão de kit → abrir OP</li>
+          <li>Explosão automática de kits compostos com múltiplos componentes e cores</li>
+          <li>Identificação do gargalo por pedido — fase mais atrasada define o status</li>
+          <li>Motor de substitutos automático quando referência principal não tem saldo</li>
+          <li>Rastreabilidade de OPs: conecta cada necessidade negativa a uma OP específica</li>
+          <li>Camada de sanitização de dados resiliente a inconsistências do ERP</li>
+          <li>30+ fases produtivas rastreadas entre 3 fábricas</li>
+        </ul>
+        <div class="project-impact">
+          <div class="impact-item">
+            <span class="impact-number">Horas → Segundos</span>
+            <span class="impact-label">Tempo de análise</span>
+          </div>
+          <div class="impact-item">
+            <span class="impact-number">3 fábricas</span>
+            <span class="impact-label">Processadas simultaneamente</span>
+          </div>
+          <div class="impact-item">
+            <span class="impact-number">4 relatórios</span>
+            <span class="impact-label">Gerados automaticamente</span>
+          </div>
+        </div>
+        <div class="project-tools">
+          <span>Python</span>
+          <span>pandas</span>
+          <span>openpyxl</span>
+          <span>LINX ERP</span>
+          <span>SQL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ★ DESTAQUE: Hebert IA -->
+    <div class="project-card featured" data-cat="automation">
+      <div class="featured-badge">★ Projeto em evolução</div>
+      <div class="project-header">
+        <div class="project-icon" style="background: rgba(167,139,250,0.15);">🤖</div>
+        <span class="project-tag tag-ia">IA + VBA</span>
+      </div>
+      <div class="project-body">
+        <h3>Hebert IA — Automação Completa do PCP</h3>
+        <div class="project-problem">Problema: 90% do trabalho operacional diário do PCP era manual — atualizar bases, classificar atrasos, verificar insumos, gerar requisições, programar máquinas e enviar relatórios.</div>
+        <p>Sistema modular de automação do PCP de fábrica têxtil de meias e sem costura, com 5 módulos que cobrem desde controle de atrasos até programação de 30+ máquinas. Construído com IA generativa (Claude) como ferramenta de desenvolvimento — o código é 100% VBA/VBScript rodando localmente a custo zero.</p>
+        <ul class="project-deliverables">
+          <li><strong>Módulo 01:</strong> Classificação automática de OPs atrasadas + email com gráficos</li>
+          <li><strong>Módulo 02:</strong> Verificação de necessidade de insumos + geração de requisições</li>
+          <li><strong>Módulo 03:</strong> Programação de malharia — escolha de máquina por algoritmo de funil</li>
+          <li><strong>Módulo 04:</strong> Programação de acabamento com lógica de kits e pareamento de cores</li>
+          <li><strong>Módulo 05:</strong> Atualização de bases, fila de pedidos e stock out</li>
+          <li>50+ regras de negócio documentadas, 10 prompts prontos para construção</li>
+          <li>Roadmap: migração para Python → Ollama local → agente autônomo</li>
+        </ul>
+        <div class="project-impact">
+          <div class="impact-item">
+            <span class="impact-number">5 módulos</span>
+            <span class="impact-label">3 finalizados, 2 em construção</span>
+          </div>
+          <div class="impact-item">
+            <span class="impact-number">65%</span>
+            <span class="impact-label">Progresso geral</span>
+          </div>
+          <div class="impact-item">
+            <span class="impact-number">90%</span>
+            <span class="impact-label">Meta de automação</span>
+          </div>
+        </div>
+        <div class="project-tools">
+          <span>VBA</span>
+          <span>VBScript</span>
+          <span>Excel .xlsm</span>
+          <span>Outlook</span>
+          <span>Claude AI</span>
+          <span>LINX ERP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Comercial -->
+    <div class="project-card" data-cat="bi">
+      <div class="project-header">
+        <div class="project-icon commercial">📊</div>
+        <span class="project-tag tag-bi">Power BI</span>
+      </div>
+      <div class="project-body">
+        <h3>Dashboard Comercial</h3>
+        <div class="project-problem">Problema: relatórios manuais levavam horas e chegavam defasados para a equipe de vendas.</div>
+        <p>Painel interativo para a área Comercial com visibilidade completa do desempenho de vendas por período, marca e região.</p>
+        <ul class="project-deliverables">
+          <li>Faturamento e volume vendido por período</li>
+          <li>Análise de participação por marca</li>
+          <li>Distribuição por região geográfica</li>
+          <li>Atualização automatizada diária</li>
+        </ul>
+        <div class="project-tools">
+          <span>Power BI</span>
+          <span>Excel</span>
+          <span>DAX</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard RH -->
+    <div class="project-card" data-cat="bi">
+      <div class="project-header">
+        <div class="project-icon hr">👥</div>
+        <span class="project-tag tag-bi">Power BI</span>
+      </div>
+      <div class="project-body">
+        <h3>Dashboard de RH</h3>
+        <div class="project-problem">Problema: dados de headcount e custo salarial dispersos em planilhas, dificultando decisões de contratação.</div>
+        <p>Painel para Recursos Humanos com acompanhamento em tempo real de indicadores de pessoas e custos.</p>
+        <ul class="project-deliverables">
+          <li>Gasto salarial total e média por área</li>
+          <li>Volume de contratações por período</li>
+          <li>Evolução do quadro de funcionários</li>
+        </ul>
+        <div class="project-tools">
+          <span>Power BI</span>
+          <span>Excel</span>
+          <span>DAX</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Produção -->
+    <div class="project-card" data-cat="bi">
+      <div class="project-header">
+        <div class="project-icon production">🏭</div>
+        <span class="project-tag tag-bi">Power BI</span>
+      </div>
+      <div class="project-body">
+        <h3>Dashboard de Produção</h3>
+        <div class="project-problem">Problema: indicadores acompanhados manualmente, sem visibilidade em tempo real de perdas e paradas.</div>
+        <p>Painel de eficiência operacional e controle de qualidade para a área de Produção.</p>
+        <ul class="project-deliverables">
+          <li>Produzido vs. reprovado por linha</li>
+          <li>Horas produtivas vs. horas paradas</li>
+          <li>Percentual de eficiência (OEE)</li>
+          <li>Análise de tendências por período</li>
+        </ul>
+        <div class="project-tools">
+          <span>Power BI</span>
+          <span>Excel</span>
+          <span>DAX</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Logística (placeholder) -->
+    <div class="project-card" style="border-style: dashed;" data-cat="bi">
+      <div class="project-header">
+        <div class="project-icon logistics">📦</div>
+        <span class="project-tag tag-bi">Power BI</span>
+      </div>
+      <div class="project-body">
+        <h3>Dashboard de Logística</h3>
+        <div class="project-problem" style="background: rgba(251,191,36,0.08); color: var(--amber);">Em desenvolvimento — será adicionado em breve.</div>
+        <p>Painel para acompanhamento de movimentação de materiais, estoque de insumos e prazos de entrega de fornecedores.</p>
+        <ul class="project-deliverables">
+          <li>Estoque de insumos críticos</li>
+          <li>Prazo médio de entrega de fornecedores</li>
+          <li>Ruptura de materiais por linha</li>
+        </ul>
+        <div class="project-tools">
+          <span>Power BI</span>
+          <span>LINX ERP</span>
+          <span>DAX</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICAÇÕES -->
+<section id="certificacoes" class="reveal">
+  <span class="section-label">// Certificações</span>
+  <h2 class="section-title">Formação & Certificações</h2>
+
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div class="cert-info">
+        <h4>Engenharia de Produção</h4>
+        <p>Etep — Bacharelado em andamento (2024–2029)</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div class="cert-info">
+        <h4>Logística & Supply Chain</h4>
+        <p>FMU / FIAM-FAAM (2022–2024)</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📜</div>
+      <div class="cert-info">
+        <h4>Microsoft Excel Expert (MOS)</h4>
+        <p>Hashtag Treinamentos — 2024</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📜</div>
+      <div class="cert-info">
+        <h4>Power BI</h4>
+        <p>Hashtag Treinamentos — 2023/2024</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📜</div>
+      <div class="cert-info">
+        <h4>Imersão IA Revolution</h4>
+        <p>Tetra Educação — 2025</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📜</div>
+      <div class="cert-info">
+        <h4>Logística</h4>
+        <p>FMU / FIAM-FAAM — 2024</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="cta-section reveal">
+  <span class="section-label">// Contato</span>
+  <h2>Vamos conversar?</h2>
+  <p>Aberto a oportunidades em PCP, Planejamento de Produção, Supply Chain e Logística Industrial.</p>
+  <div class="cta-buttons">
+    <a href="https://www.linkedin.com/in/hebert-carreira-161338231/" target="_blank" class="btn btn-primary">
+      ↗ LinkedIn
+    </a>
+    <a href="mailto:seuemail@email.com" class="btn btn-secondary">
+      ✉ E-mail
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Hebert Carreira — Feito com dados e dedicação.</p>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Tab filtering
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.project-card').forEach(card => {
+      if (filter === 'all' || card.dataset.cat === filter) {
+        card.style.display = '';
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(15px)';
+        requestAnimationFrame(() => {
+          card.style.transition = 'all 0.4s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        });
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
